@@ -7,12 +7,13 @@
 package pb
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
 
 const (
@@ -25,7 +26,7 @@ const (
 type Comment struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Resource      string                 `protobuf:"bytes,2,opt,name=resource,proto3" json:"resource,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
@@ -71,9 +72,9 @@ func (x *Comment) GetId() string {
 	return ""
 }
 
-func (x *Comment) GetSlug() string {
+func (x *Comment) GetResource() string {
 	if x != nil {
-		return x.Slug
+		return x.Resource
 	}
 	return ""
 }
@@ -109,7 +110,7 @@ func (x *Comment) GetUpdatedAt() *timestamppb.Timestamp {
 type CreateCommentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Resource      string                 `protobuf:"bytes,2,opt,name=resource,proto3" json:"resource,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -153,9 +154,9 @@ func (x *CreateCommentRequest) GetId() string {
 	return ""
 }
 
-func (x *CreateCommentRequest) GetSlug() string {
+func (x *CreateCommentRequest) GetResource() string {
 	if x != nil {
-		return x.Slug
+		return x.Resource
 	}
 	return ""
 }
@@ -221,7 +222,7 @@ func (x *CreateCommentResponse) GetComment() *Comment {
 type UpdateCommentRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Resource      string                 `protobuf:"bytes,2,opt,name=resource,proto3" json:"resource,omitempty"`
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	Tags          string                 `protobuf:"bytes,4,opt,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -265,9 +266,9 @@ func (x *UpdateCommentRequest) GetId() string {
 	return ""
 }
 
-func (x *UpdateCommentRequest) GetSlug() string {
+func (x *UpdateCommentRequest) GetResource() string {
 	if x != nil {
-		return x.Slug
+		return x.Resource
 	}
 	return ""
 }
@@ -593,7 +594,7 @@ const file_model_proto_rawDesc = "" +
 	"\vmodel.proto\x12\x17vectorako.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x01\n" +
 	"\aComment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
+	"\x04resource\x18\x02 \x01(\tR\x04resource\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\x129\n" +
 	"\n" +
@@ -602,14 +603,14 @@ const file_model_proto_rawDesc = "" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"p\n" +
 	"\x14CreateCommentRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
+	"\x04resource\x18\x02 \x01(\tR\x04resource\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"S\n" +
 	"\x15CreateCommentResponse\x12:\n" +
 	"\acomment\x18\x01 \x01(\v2 .vectorako.svc.golden.v1.CommentR\acomment\"p\n" +
 	"\x14UpdateCommentRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
+	"\x04resource\x18\x02 \x01(\tR\x04resource\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
 	"\x04tags\x18\x04 \x01(\tR\x04tags\"S\n" +
 	"\x15UpdateCommentResponse\x12:\n" +

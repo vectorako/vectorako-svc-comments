@@ -29,7 +29,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
 	assert.False(t, createRepository.CreateHaveBeenCalled())
 }
 
-func TestCreate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
+func TestCreate_ItShouldResultAnErrorOnInvalidResource(t *testing.T) {
 	sut := application.NewCreateService(&createRepository, createLogger)
 	err := sut.Do(tests.ValidId, tests.NotValidResource, tests.ValidDescription, tests.ValidTags)
 

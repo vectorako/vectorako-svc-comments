@@ -238,7 +238,7 @@ func initializeRepository(ctx context.Context) (contracts.Persistence, func(cont
 
 type commentPayload struct {
 	Id          string    `json:"id,omitempty"`
-	Slug        string    `json:"slug"`
+	Resource    string    `json:"resource"`
 	Description string    `json:"description"`
 	Tags        string    `json:"tags"`
 	CreatedAt   time.Time `json:"created_at,omitempty"`
@@ -248,7 +248,7 @@ type commentPayload struct {
 func fromModel(m models.Comment) commentPayload {
 	return commentPayload{
 		Id:          m.Id,
-		Slug:        m.Resource,
+		Resource:    m.Resource,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,
@@ -291,7 +291,7 @@ func handleCreate(svc application.CreateService) http.HandlerFunc {
 			span.SetAttributes(attribute.String("comment.id", req.Id))
 		}
 
-		if err := svc.Do(req.Id, req.Slug, req.Description, req.Tags); err != nil {
+		if err := svc.Do(req.Id, req.Resource, req.Description, req.Tags); err != nil {
 			recordSpanErrorIfInternal(span, err)
 			writeErr(w, err)
 			return
@@ -359,7 +359,7 @@ func handleUpdate(updateSvc application.UpdateService, getSvc application.GetSer
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid json body"})
 			return
 		}
-		if err := updateSvc.Do(id, req.Slug, req.Description, req.Tags); err != nil {
+		if err := updateSvc.Do(id, req.Resource, req.Description, req.Tags); err != nil {
 			recordSpanErrorIfInternal(span, err)
 			writeErr(w, err)
 			return

@@ -28,7 +28,7 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidId(t *testing.T) {
 	assert.False(t, updateRepository.UpdateHaveBeenCalled())
 }
 
-func TestUpdate_ItShouldResultAnErrorOnInvalidSlug(t *testing.T) {
+func TestUpdate_ItShouldResultAnErrorOnInvalidResource(t *testing.T) {
 	sut := application.NewUpdateService(&updateRepository, updateLogger)
 	err := sut.Do(tests.ValidId, tests.NotValidResource, tests.ValidDescription, tests.ValidTags)
 

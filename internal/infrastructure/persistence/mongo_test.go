@@ -61,9 +61,9 @@ func TestPersistenceCRUD(t *testing.T) {
 	now := time.Now().UTC().Truncate(time.Millisecond)
 	comment, errs := models.NewComment(
 		rawID,
-		"como-funciona-el-pre-commit",
-		"Ejecuta gitleaks, snyk y gosec",
-		"appsec,golang,git",
+		tests.ValidResource,
+		tests.ValidDescription,
+		tests.ValidTags,
 		now,
 		now,
 	)
@@ -71,17 +71,14 @@ func TestPersistenceCRUD(t *testing.T) {
 		t.Fatalf("NewComment failed: %v", errs)
 	}
 
-	// Limpieza garantizada aunque falle alguna aserción
 	t.Cleanup(func() {
 		_ = repo.Delete(validID)
 	})
 
-	// 1. Create
 	if err := repo.Create(comment); err != nil {
 		t.Fatalf("Create failed: %v", err)
 	}
 
-	// 2. Get
 	got, err := repo.Get(validID)
 	if err != nil {
 		t.Fatalf("Get failed: %v", err)
@@ -90,7 +87,6 @@ func TestPersistenceCRUD(t *testing.T) {
 		t.Fatalf("unexpected Get result: got %+v, want %+v", got, comment)
 	}
 
-	// 3. List
 	list, err := repo.List()
 	if err != nil {
 		t.Fatalf("List failed: %v", err)
@@ -106,11 +102,10 @@ func TestPersistenceCRUD(t *testing.T) {
 		t.Fatalf("created comment %s not found in List()", comment.Id)
 	}
 
-	// 4. Update
 	updatedAt := now.Add(time.Second)
 	updatedComment, errs := models.NewComment(
 		rawID,
-		tests.ValidResource+"-updated",
+		tests.ValidResource,
 		tests.ValidDescription+" updated",
 		tests.ValidTags,
 		now,
@@ -131,12 +126,10 @@ func TestPersistenceCRUD(t *testing.T) {
 		t.Fatalf("unexpected Update result: got %+v, want %+v", gotAfterUpdate, updatedComment)
 	}
 
-	// 5. Delete
 	if err := repo.Delete(validID); err != nil {
 		t.Fatalf("Delete failed: %v", err)
 	}
 
-	// 6. Confirmar borrado
 	if _, err := repo.Get(validID); !errors.Is(err, persistence.ErrNotFound) {
 		t.Fatalf("expected ErrNotFound after Delete, got %v", err)
 	}

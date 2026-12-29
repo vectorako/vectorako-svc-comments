@@ -8,7 +8,7 @@ option go_package = "vectorako-svc-comments/internal/infrastructure/grpc/pb;pb";
 
 message Comment {
   string id = 1;
-  string slug = 2;
+  string resource = 2;
   string description = 3;
   string tags = 4;
   google.protobuf.Timestamp created_at = 5;
@@ -17,7 +17,7 @@ message Comment {
 
 message CreateCommentRequest {
   string id = 1;
-  string slug = 2;
+  string resource = 2;
   string description = 3;
   string tags = 4;
 }
@@ -28,7 +28,7 @@ message CreateCommentResponse {
 
 message UpdateCommentRequest {
   string id = 1;
-  string slug = 2;
+  string resource = 2;
   string description = 3;
   string tags = 4;
 }

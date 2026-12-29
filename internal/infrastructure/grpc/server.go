@@ -40,7 +40,7 @@ func NewServer(
 }
 
 func (s *Server) Create(ctx context.Context, req *CreateCommentRequest) (*CreateCommentResponse, error) {
-	if err := s.createService.Do(req.GetId(), req.GetSlug(), req.GetDescription(), req.GetTags()); err != nil {
+	if err := s.createService.Do(req.GetId(), req.GetResource(), req.GetDescription(), req.GetTags()); err != nil {
 		return nil, grpcError(err)
 	}
 
@@ -52,7 +52,7 @@ func (s *Server) Create(ctx context.Context, req *CreateCommentRequest) (*Create
 }
 
 func (s *Server) Update(ctx context.Context, req *UpdateCommentRequest) (*UpdateCommentResponse, error) {
-	if err := s.updateService.Do(req.GetId(), req.GetSlug(), req.GetDescription(), req.GetTags()); err != nil {
+	if err := s.updateService.Do(req.GetId(), req.GetResource(), req.GetDescription(), req.GetTags()); err != nil {
 		return nil, grpcError(err)
 	}
 
@@ -94,7 +94,7 @@ func (s *Server) List(ctx context.Context, req *ListCommentsRequest) (*ListComme
 func commentToProto(model models.Comment) *Comment {
 	return &Comment{
 		Id:          model.Id,
-		Slug:        model.Resource,
+		Resource:    model.Resource,
 		Description: model.Description,
 		Tags:        model.Tags,
 		CreatedAt:   timestamppb.New(model.CreatedAt),

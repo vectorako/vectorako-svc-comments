@@ -22,7 +22,7 @@ func NewComment(id, resource, description, tags string, createdAt, updatedAt tim
 		errs = append(errs, err)
 	}
 
-	validSlug, err := types.NewResource(resource)
+	validResource, err := types.NewResource(resource)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -43,7 +43,7 @@ func NewComment(id, resource, description, tags string, createdAt, updatedAt tim
 
 	return Comment{
 		Id:          validId.Value(),
-		Resource:    validSlug.Value(),
+		Resource:    validResource.Value(),
 		Description: validDescription.Value(),
 		Tags:        validTags.Value(),
 		CreatedAt:   createdAt,

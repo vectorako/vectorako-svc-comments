@@ -20,8 +20,8 @@ func NewCreateService(repository contracts.Persistence, logger contracts.Logger)
 	}
 }
 
-func (s CreateService) Do(id, slug, description, tags string) error {
-	model, errs := models.NewComment(id, slug, description, tags, time.Now(), time.Now())
+func (s CreateService) Do(id, resource, description, tags string) error {
+	model, errs := models.NewComment(id, resource, description, tags, time.Now(), time.Now())
 	if len(errs) > 0 {
 		var errStrings []string
 		for _, err := range errs {
