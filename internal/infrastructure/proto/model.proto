@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package vectorako.svc.golden.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "vectorako-svc-comments/internal/infrastructure/grpc/pb;pb";
+
+message Comment {
+  string id = 1;
+  string slug = 2;
+  string description = 3;
+  string tags = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message CreateCommentRequest {
+  string id = 1;
+  string slug = 2;
+  string description = 3;
+  string tags = 4;
+}
+
+message CreateCommentResponse {
+  Comment comment = 1;
+}
+
+message UpdateCommentRequest {
+  string id = 1;
+  string slug = 2;
+  string description = 3;
+  string tags = 4;
+}
+
+message UpdateCommentResponse {
+  Comment comment = 1;
+}
+
+message DeleteCommentRequest {
+  string id = 1;
+}
+
+message DeleteCommentResponse {
+  bool deleted = 1;
+}
+
+message GetCommentRequest {
+  string id = 1;
+}
+
+message GetCommentResponse {
+  Comment comment = 1;
+}
+
+message ListCommentsRequest {}
+
+message ListCommentsResponse {
+  repeated Comment comments = 1;
+}
+
+service CommentService {
+  rpc Create(CreateCommentRequest) returns (CreateCommentResponse);
+  rpc Update(UpdateCommentRequest) returns (UpdateCommentResponse);
+  rpc Delete(DeleteCommentRequest) returns (DeleteCommentResponse);
+  rpc Get(GetCommentRequest) returns (GetCommentResponse);
+  rpc List(ListCommentsRequest) returns (ListCommentsResponse);
+}
