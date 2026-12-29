@@ -130,7 +130,7 @@ func (UnimplementedCommentServiceServer) List(context.Context, *ListCommentsRequ
 	return nil, status.Error(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedCommentServiceServer) mustEmbedUnimplementedCommentServiceServer() {}
-func (UnimplementedCommentServiceServer) testEmbeddedByValue()                    {}
+func (UnimplementedCommentServiceServer) testEmbeddedByValue()                        {}
 
 // UnsafeCommentServiceServer may be embedded to opt out of forward compatibility for this service.
 // Use of this interface is not recommended, as added methods to CommentServiceServer will

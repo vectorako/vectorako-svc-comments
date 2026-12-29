@@ -176,7 +176,7 @@ func (x *CreateCommentRequest) GetTags() string {
 
 type CreateCommentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Comment           *Comment                   `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
+	Comment       *Comment               `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -288,7 +288,7 @@ func (x *UpdateCommentRequest) GetTags() string {
 
 type UpdateCommentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Comment           *Comment                   `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
+	Comment       *Comment               `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -464,7 +464,7 @@ func (x *GetCommentRequest) GetId() string {
 
 type GetCommentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Comment           *Comment                   `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
+	Comment       *Comment               `protobuf:"bytes,1,opt,name=comment,proto3" json:"comment,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -544,7 +544,7 @@ func (*ListCommentsRequest) Descriptor() ([]byte, []int) {
 
 type ListCommentsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Comments          []*Comment                 `protobuf:"bytes,1,rep,name=comments,proto3" json:"comments,omitempty"`
+	Comments      []*Comment             `protobuf:"bytes,1,rep,name=comments,proto3" json:"comments,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -590,8 +590,8 @@ var File_model_proto protoreflect.FileDescriptor
 
 const file_model_proto_rawDesc = "" +
 	"\n" +
-	"\vmodel.proto\x12\x17vectorako.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd5\x01\n" +
-	"\x03Comment\x12\x0e\n" +
+	"\vmodel.proto\x12\x17vectorako.svc.golden.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x01\n" +
+	"\aComment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
@@ -599,39 +599,38 @@ const file_model_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"l\n" +
-	"\x10CreateCommentRequest\x12\x0e\n" +
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"p\n" +
+	"\x14CreateCommentRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
-	"\x04tags\x18\x04 \x01(\tR\x04tags\"C\n" +
-	"\x11CreateCommentResponse\x12.\n" +
-	"\x03comment\x18\x01 \x01(\v2\x1c.vectorako.svc.golden.v1.CommentR\x03comment\"l\n" +
-	"\x10UpdateCommentRequest\x12\x0e\n" +
+	"\x04tags\x18\x04 \x01(\tR\x04tags\"S\n" +
+	"\x15CreateCommentResponse\x12:\n" +
+	"\acomment\x18\x01 \x01(\v2 .vectorako.svc.golden.v1.CommentR\acomment\"p\n" +
+	"\x14UpdateCommentRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x12\n" +
-	"\x04tags\x18\x04 \x01(\tR\x04tags\"C\n" +
-	"\x11UpdateCommentResponse\x12.\n" +
-	"\x03comment\x18\x01 \x01(\v2\x1c.vectorako.svc.golden.v1.CommentR\x03comment\"\"\n" +
-	"\x10DeleteCommentRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"-\n" +
-	"\x11DeleteCommentResponse\x12\x18\n" +
-	"\adeleted\x18\x01 \x01(\bR\adeleted\"\x1f\n" +
-	"\rGetCommentRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"@\n" +
-	"\x0eGetCommentResponse\x12.\n" +
-	"\x03comment\x18\x01 \x01(\v2\x1c.vectorako.svc.golden.v1.CommentR\x03comment\"\x11\n" +
-	"\x0fListCommentsRequest\"D\n" +
-	"\x10ListCommentsResponse\x120\n" +
-	"\x04comments\x18\x01 \x03(\v2\x1c.vectorako.svc.golden.v1.CommentR\x04comments2\xe4\x03\n" +
-	"\n" +
-	"CommentService\x12_\n" +
-	"\x06Create\x12).vectorako.svc.golden.v1.CreateCommentRequest\x1a*.vectorako.svc.golden.v1.CreateCommentResponse\x12_\n" +
-	"\x06Update\x12).vectorako.svc.golden.v1.UpdateCommentRequest\x1a*.vectorako.svc.golden.v1.UpdateCommentResponse\x12_\n" +
-	"\x06Delete\x12).vectorako.svc.golden.v1.DeleteCommentRequest\x1a*.vectorako.svc.golden.v1.DeleteCommentResponse\x12V\n" +
-	"\x03Get\x12&.vectorako.svc.golden.v1.GetCommentRequest\x1a'.vectorako.svc.golden.v1.GetCommentResponse\x12[\n" +
-	"\x04List\x12(.vectorako.svc.golden.v1.ListCommentsRequest\x1a).vectorako.svc.golden.v1.ListCommentsResponseB9Z7vectorako-svc-comments/internal/infrastructure/grpc/pb;pbb\x06proto3"
+	"\x04tags\x18\x04 \x01(\tR\x04tags\"S\n" +
+	"\x15UpdateCommentResponse\x12:\n" +
+	"\acomment\x18\x01 \x01(\v2 .vectorako.svc.golden.v1.CommentR\acomment\"&\n" +
+	"\x14DeleteCommentRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"1\n" +
+	"\x15DeleteCommentResponse\x12\x18\n" +
+	"\adeleted\x18\x01 \x01(\bR\adeleted\"#\n" +
+	"\x11GetCommentRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"P\n" +
+	"\x12GetCommentResponse\x12:\n" +
+	"\acomment\x18\x01 \x01(\v2 .vectorako.svc.golden.v1.CommentR\acomment\"\x15\n" +
+	"\x13ListCommentsRequest\"T\n" +
+	"\x14ListCommentsResponse\x12<\n" +
+	"\bcomments\x18\x01 \x03(\v2 .vectorako.svc.golden.v1.CommentR\bcomments2\x90\x04\n" +
+	"\x0eCommentService\x12g\n" +
+	"\x06Create\x12-.vectorako.svc.golden.v1.CreateCommentRequest\x1a..vectorako.svc.golden.v1.CreateCommentResponse\x12g\n" +
+	"\x06Update\x12-.vectorako.svc.golden.v1.UpdateCommentRequest\x1a..vectorako.svc.golden.v1.UpdateCommentResponse\x12g\n" +
+	"\x06Delete\x12-.vectorako.svc.golden.v1.DeleteCommentRequest\x1a..vectorako.svc.golden.v1.DeleteCommentResponse\x12^\n" +
+	"\x03Get\x12*.vectorako.svc.golden.v1.GetCommentRequest\x1a+.vectorako.svc.golden.v1.GetCommentResponse\x12c\n" +
+	"\x04List\x12,.vectorako.svc.golden.v1.ListCommentsRequest\x1a-.vectorako.svc.golden.v1.ListCommentsResponseB;Z9vectorako-svc-comments/internal/infrastructure/grpc/pb;pbb\x06proto3"
 
 var (
 	file_model_proto_rawDescOnce sync.Once
@@ -647,17 +646,17 @@ func file_model_proto_rawDescGZIP() []byte {
 
 var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_model_proto_goTypes = []any{
-	(*Comment)(nil),                   // 0: vectorako.svc.golden.v1.Comment
-	(*CreateCommentRequest)(nil),      // 1: vectorako.svc.golden.v1.CreateCommentRequest
-	(*CreateCommentResponse)(nil),     // 2: vectorako.svc.golden.v1.CreateCommentResponse
-	(*UpdateCommentRequest)(nil),      // 3: vectorako.svc.golden.v1.UpdateCommentRequest
-	(*UpdateCommentResponse)(nil),     // 4: vectorako.svc.golden.v1.UpdateCommentResponse
-	(*DeleteCommentRequest)(nil),      // 5: vectorako.svc.golden.v1.DeleteCommentRequest
-	(*DeleteCommentResponse)(nil),     // 6: vectorako.svc.golden.v1.DeleteCommentResponse
-	(*GetCommentRequest)(nil),         // 7: vectorako.svc.golden.v1.GetCommentRequest
-	(*GetCommentResponse)(nil),        // 8: vectorako.svc.golden.v1.GetCommentResponse
-	(*ListCommentsRequest)(nil),       // 9: vectorako.svc.golden.v1.ListCommentsRequest
-	(*ListCommentsResponse)(nil),      // 10: vectorako.svc.golden.v1.ListCommentsResponse
+	(*Comment)(nil),               // 0: vectorako.svc.golden.v1.Comment
+	(*CreateCommentRequest)(nil),  // 1: vectorako.svc.golden.v1.CreateCommentRequest
+	(*CreateCommentResponse)(nil), // 2: vectorako.svc.golden.v1.CreateCommentResponse
+	(*UpdateCommentRequest)(nil),  // 3: vectorako.svc.golden.v1.UpdateCommentRequest
+	(*UpdateCommentResponse)(nil), // 4: vectorako.svc.golden.v1.UpdateCommentResponse
+	(*DeleteCommentRequest)(nil),  // 5: vectorako.svc.golden.v1.DeleteCommentRequest
+	(*DeleteCommentResponse)(nil), // 6: vectorako.svc.golden.v1.DeleteCommentResponse
+	(*GetCommentRequest)(nil),     // 7: vectorako.svc.golden.v1.GetCommentRequest
+	(*GetCommentResponse)(nil),    // 8: vectorako.svc.golden.v1.GetCommentResponse
+	(*ListCommentsRequest)(nil),   // 9: vectorako.svc.golden.v1.ListCommentsRequest
+	(*ListCommentsResponse)(nil),  // 10: vectorako.svc.golden.v1.ListCommentsResponse
 	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
 }
 var file_model_proto_depIdxs = []int32{
