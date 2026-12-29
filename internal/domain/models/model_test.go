@@ -4,25 +4,22 @@ import (
 	"testing"
 	"time"
 	"vectorako-svc-comments/internal/domain/models"
+	"vectorako-svc-comments/internal/tests"
 
 	"github.com/stretchr/testify/assert"
 )
 
 func TestModel_ItShouldCreateAResourceOnValidValues(t *testing.T) {
 	currentTime := time.Now()
-	id := "f8410f56-074a-49d8-b9bd-0b32982abd0e"
-	description := "a valid description"
-	slug := "a-valid-slug"
-	tags := "tag1,tag2"
 
-	sut, errs := models.NewComment(id, slug, description, tags, currentTime, currentTime)
+	sut, errs := models.NewComment(tests.ValidId, tests.ValidResource, tests.ValidDescription, tests.ValidTags, currentTime, currentTime)
 
 	assert.Nil(t, errs)
 	assert.IsType(t, models.Comment{}, sut)
-	assert.Equal(t, id, sut.Id)
-	assert.Equal(t, description, sut.Description)
-	assert.Equal(t, slug, sut.Slug)
-	assert.Equal(t, tags, sut.Tags)
+	assert.Equal(t, tests.ValidId, sut.Id)
+	assert.Equal(t, tests.ValidDescription, sut.Description)
+	assert.Equal(t, tests.ValidResource, sut.Resource)
+	assert.Equal(t, tests.ValidTags, sut.Tags)
 	assert.Equal(t, currentTime, sut.CreatedAt)
 	assert.Equal(t, currentTime, sut.UpdatedAt)
 }

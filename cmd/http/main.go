@@ -248,7 +248,7 @@ type commentPayload struct {
 func fromModel(m models.Comment) commentPayload {
 	return commentPayload{
 		Id:          m.Id,
-		Slug:        m.Slug,
+		Slug:        m.Resource,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,

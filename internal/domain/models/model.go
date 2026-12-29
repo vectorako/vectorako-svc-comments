@@ -7,14 +7,14 @@ import (
 
 type Comment struct {
 	Id          string
-	Slug        string
+	Resource    string
 	Description string
 	Tags        string
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 }
 
-func NewComment(id, slug, description, tags string, createdAt, updatedAt time.Time) (Comment, []error) {
+func NewComment(id, resource, description, tags string, createdAt, updatedAt time.Time) (Comment, []error) {
 	var errs []error = []error{}
 
 	validId, err := types.NewIdFromString(id)
@@ -22,7 +22,7 @@ func NewComment(id, slug, description, tags string, createdAt, updatedAt time.Ti
 		errs = append(errs, err)
 	}
 
-	validSlug, err := types.NewSlug(slug)
+	validSlug, err := types.NewResource(resource)
 	if err != nil {
 		errs = append(errs, err)
 	}
@@ -43,7 +43,7 @@ func NewComment(id, slug, description, tags string, createdAt, updatedAt time.Ti
 
 	return Comment{
 		Id:          validId.Value(),
-		Slug:        validSlug.Value(),
+		Resource:    validSlug.Value(),
 		Description: validDescription.Value(),
 		Tags:        validTags.Value(),
 		CreatedAt:   createdAt,

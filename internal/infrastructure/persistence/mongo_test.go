@@ -86,7 +86,7 @@ func TestPersistenceCRUD(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Get failed: %v", err)
 	}
-	if got.Id != comment.Id || got.Slug != comment.Slug || got.Description != comment.Description || got.Tags != comment.Tags {
+	if got.Id != comment.Id || got.Resource != comment.Resource || got.Description != comment.Description || got.Tags != comment.Tags {
 		t.Fatalf("unexpected Get result: got %+v, want %+v", got, comment)
 	}
 
@@ -110,7 +110,7 @@ func TestPersistenceCRUD(t *testing.T) {
 	updatedAt := now.Add(time.Second)
 	updatedComment, errs := models.NewComment(
 		rawID,
-		tests.ValidSlug+"-updated",
+		tests.ValidResource+"-updated",
 		tests.ValidDescription+" updated",
 		tests.ValidTags,
 		now,

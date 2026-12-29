@@ -104,7 +104,7 @@ type commentDocument struct {
 func toDocument(m models.Comment) commentDocument {
 	return commentDocument{
 		ID:          m.Id,
-		Slug:        m.Slug,
+		Slug:        m.Resource,
 		Description: m.Description,
 		Tags:        m.Tags,
 		CreatedAt:   m.CreatedAt,
@@ -115,7 +115,7 @@ func toDocument(m models.Comment) commentDocument {
 func toModel(doc commentDocument) models.Comment {
 	return models.Comment{
 		Id:          doc.ID,
-		Slug:        doc.Slug,
+		Resource:    doc.Slug,
 		Description: doc.Description,
 		Tags:        doc.Tags,
 		CreatedAt:   doc.CreatedAt,
@@ -141,7 +141,7 @@ func (p *MongoRepository) Update(model models.Comment) error {
 	filter := bson.M{"_id": model.Id}
 	update := bson.M{
 		"$set": bson.M{
-			"slug":        model.Slug,
+			"slug":        model.Resource,
 			"description": model.Description,
 			"tags":        model.Tags,
 			"updated_at":  model.UpdatedAt,

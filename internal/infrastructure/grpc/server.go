@@ -94,7 +94,7 @@ func (s *Server) List(ctx context.Context, req *ListCommentsRequest) (*ListComme
 func commentToProto(model models.Comment) *Comment {
 	return &Comment{
 		Id:          model.Id,
-		Slug:        model.Slug,
+		Slug:        model.Resource,
 		Description: model.Description,
 		Tags:        model.Tags,
 		CreatedAt:   timestamppb.New(model.CreatedAt),
